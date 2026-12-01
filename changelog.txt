@@ -1,0 +1,7 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 01. 12. 2026
+  Features:
+    - Spaceship hull plating: armored spaceship hull with ten times the health of a spaceship wall.
+    - Reinforced spaceship hull plating: a hundred times the health of a spaceship wall.
+    - Both count as spaceship hull and weigh four times as much as a wall against the integrity limit.

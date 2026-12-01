@@ -1,0 +1,14 @@
+{
+  "name": "se-spaceship-armor",
+  "version": "0.1.0",
+  "title": "Space Exploration: Spaceship Armor",
+  "author": "LockeWatts",
+  "homepage": "https://github.com/LockeWatts/se-spaceship-armor",
+  "factorio_version": "2.1",
+  "dependencies": [
+    "base >= 2.1.23",
+    "space-exploration >= 0.7.64",
+    "? SE_smooth_ship_walls"
+  ],
+  "description": "Adds two tiers of armored hull for Space Exploration spaceships. Spaceship hull plating has ten times the health of a spaceship wall and reinforced plating a hundred times, enough to stop the asteroids that punch through ordinary walls. Both weigh four times as much as a wall against a ship's integrity limit."
+}
