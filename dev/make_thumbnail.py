@@ -15,8 +15,8 @@ ox = (SIZE * S - W * T) / 2 + 6 * S
 oy = (SIZE * S - H * T) / 2 + 2 * S
 
 FLOOR = (62, 68, 84, 255)
-PLATING = (150, 152, 158, 255)         # hull plating: grey
-REINFORCED = (58, 59, 66, 255)         # reinforced plating: off-black
+PLATING = (124, 126, 132, 255)         # hull plating: grey
+REINFORCED = (44, 45, 51, 255)         # reinforced plating: off-black
 RIVET = (20, 21, 26, 255)
 
 

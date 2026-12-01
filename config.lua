@@ -25,7 +25,7 @@ config.tiers = {
     key = "hull-plating",
     health_multiplier = 10,
     hull_piece = config.gate,
-    tint = { r = 0.58, g = 0.58, b = 0.60, a = 1.0 },
+    tint = { r = 0.46, g = 0.46, b = 0.48, a = 1.0 },
     ingredients = { { "previous", 1 }, { "se-heavy-composite", 2 } },
     craft_time = 10,
     science = {
@@ -42,7 +42,7 @@ config.tiers = {
     key = "reinforced-hull-plating",
     health_multiplier = 100,
     hull_piece = config.gate,
-    tint = { r = 0.27, g = 0.27, b = 0.30, a = 1.0 },
+    tint = { r = 0.18, g = 0.18, b = 0.20, a = 1.0 },
     ingredients = { { "previous", 1 }, { "se-heavy-composite", 2 }, { "se-nanomaterial", 4 } },
     craft_time = 20,
     science = {
