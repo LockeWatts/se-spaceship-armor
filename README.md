@@ -25,7 +25,7 @@ Plating is built like a wall: on spaceship floor, or over an existing spaceship 
 
 ## Good to know
 
-- The colour is the only difference in look: plating is the spaceship wall's own graphics with a tint, blue for hull plating and amber for reinforced.
+- The colour is the only difference in look: plating is the spaceship wall's own graphics with a tint. The wall is near white, hull plating is grey and reinforced plating is off-black.
 - Under each plating the mod keeps one of Space Exploration's own hull pieces, hidden, because Space Exploration only recognises its own pieces as hull. You never handle it: it appears when plating is built and goes when plating is removed, and it is left out of blueprints.
 - Medium and large asteroids that do get through a hull destroy the floor they pass over, whatever stands on it. Plating protects by not letting them through.
 - Health, weight, tints, recipes and research are set in `config.lua`.

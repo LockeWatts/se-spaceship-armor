@@ -14,7 +14,8 @@ config.gate = "se-spaceship-gate"
 --                       It decides the plating's weight against ship integrity:
 --                         config.gate : the tile gets no wall credit (1 per tile, four times a wall)
 --                         config.wall : the tile gets the wall credit (0.25 per tile, same as a wall)
---   tint              : colour laid over the spaceship wall's graphics
+--   tint              : colour laid over the spaceship wall's graphics. A tint can only
+--                       darken: the wall is the white end, then grey, then off-black.
 --   ingredients       : recipe for one plating; `previous` stands for the tier below
 --                       (the spaceship wall for the first tier)
 --   science           : science packs for the technology, each at 1 per unit
@@ -24,7 +25,7 @@ config.tiers = {
     key = "hull-plating",
     health_multiplier = 10,
     hull_piece = config.gate,
-    tint = { r = 0.55, g = 0.78, b = 1.0, a = 1.0 },
+    tint = { r = 0.58, g = 0.58, b = 0.60, a = 1.0 },
     ingredients = { { "previous", 1 }, { "se-heavy-composite", 2 } },
     craft_time = 10,
     science = {
@@ -41,7 +42,7 @@ config.tiers = {
     key = "reinforced-hull-plating",
     health_multiplier = 100,
     hull_piece = config.gate,
-    tint = { r = 1.0, g = 0.72, b = 0.32, a = 1.0 },
+    tint = { r = 0.27, g = 0.27, b = 0.30, a = 1.0 },
     ingredients = { { "previous", 1 }, { "se-heavy-composite", 2 }, { "se-nanomaterial", 4 } },
     craft_time = 20,
     science = {

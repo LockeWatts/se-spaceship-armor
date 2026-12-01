@@ -15,9 +15,9 @@ ox = (SIZE * S - W * T) / 2 + 6 * S
 oy = (SIZE * S - H * T) / 2 + 2 * S
 
 FLOOR = (62, 68, 84, 255)
-PLATING = (112, 160, 214, 255)         # hull plating: the wall's grey under a blue tint
-REINFORCED = (222, 164, 76, 255)       # reinforced plating: amber
-RIVET = (30, 40, 60, 255)
+PLATING = (150, 152, 158, 255)         # hull plating: grey
+REINFORCED = (58, 59, 66, 255)         # reinforced plating: off-black
+RIVET = (20, 21, 26, 255)
 
 
 def half_width(y):
@@ -72,9 +72,10 @@ for y in range(H):
             continue
         colour = REINFORCED if y < 6 else PLATING
         d.rectangle(box(x, y, 1, 1), fill=colour)
-        d.rectangle(box(x, y, 1, 1, inset=0.9 * S), outline=tuple(int(c * 0.72) for c in colour[:3]) + (255,), width=S // 2)
+        edge_colour = tuple(min(255, int(c * 1.5) + 30) for c in colour[:3]) if colour == REINFORCED else tuple(int(c * 0.72) for c in colour[:3])
+        d.rectangle(box(x, y, 1, 1, inset=0.9 * S), outline=edge_colour + (255,), width=S // 2)
         cx, cy = ox + (x + 0.5) * T, oy + (y + 0.5) * T
-        d.ellipse([cx - 0.7 * S, cy - 0.7 * S, cx + 0.7 * S, cy + 0.7 * S], fill=RIVET)
+        d.ellipse([cx - 0.7 * S, cy - 0.7 * S, cx + 0.7 * S, cy + 0.7 * S], fill=RIVET if colour == PLATING else (120, 122, 130, 255))
 
 # Console and engines, for scale.
 d.rectangle(box(6, 8, 3, 3, inset=S), fill=(70, 140, 215, 255))
