@@ -46,7 +46,9 @@ def runtime():
 # ----------------------------------------------------------------------------------------
 L = runtime()
 L.execute(r'''
-  data = { raw = { wall = {}, item = {}, recipe = {}, technology = {}, tool = {} } }
+  -- Factorio 2.1 has no "tool" prototypes: science packs are items. Leaving the
+  -- table out makes any code that assumes it fail here as it would in the game.
+  data = { raw = { wall = {}, item = {}, recipe = {}, technology = {} } }
   function data:extend(list)
     for _, p in ipairs(list) do
       assert(p.type and p.name, "prototype needs type and name")
@@ -72,7 +74,7 @@ L.execute(r'''
   for _, name in ipairs({ "automation-science-pack", "logistic-science-pack", "chemical-science-pack",
       "se-astronomic-science-pack-3", "se-astronomic-science-pack-4", "se-biological-science-pack-4",
       "se-material-science-pack-4", "se-energy-science-pack-4" }) do
-    data.raw.tool[name] = { type = "tool", name = name }
+    data.raw.item[name] = { type = "item", name = name }
   end
   dofile(MOD_DIR .. "/data.lua")
 ''')
@@ -276,7 +278,8 @@ check("extra hull pieces under one plating are reduced to one", ship.count(GATE,
 
 # Blueprints
 L.execute(r'''
-  blueprint = { valid_for_read = true, entities = {
+  function log() end
+  blueprint = { valid_for_read = true, is_blueprint = true, entities = {
     { entity_number = 1, name = "sear-hull-plating", position = { x = 0.5, y = 0.5 } },
     { entity_number = 2, name = "se-spaceship-gate", position = { x = 0.5, y = 0.5 } },
     { entity_number = 3, name = "se-spaceship-gate", position = { x = 3.5, y = 0.5 } },
@@ -290,6 +293,30 @@ raise_("on_player_setup_blueprint", event(player_index=1))
 names = [(e.entity_number, e.name) for e in G.blueprint.entities.values()]
 check("blueprints drop the hidden gate and keep real gates and walls",
       names == [(1, PLATE), (3, GATE), (4, WALL)], str(names))
+
+# The same blueprint arriving as a library record, which has no valid_for_read
+L.execute(r'''
+  record_entities = {
+    { entity_number = 1, name = "sear-reinforced-hull-plating", position = { x = 0.5, y = 0.5 } },
+    { entity_number = 2, name = "se-spaceship-gate", position = { x = 0.5, y = 0.5 } },
+  }
+  record = setmetatable({}, { __index = function(_, key)
+    if key == "valid" then return true end
+    if key == "type" then return "blueprint" end
+    if key == "get_blueprint_entities" then return function() return record_entities end end
+    if key == "set_blueprint_entities" then return function(list) record_entities = list end end
+    error("LuaRecord doesn't contain key " .. key)
+  end })
+  player = { cursor_stack = { valid_for_read = false } }
+''')
+raise_("on_player_setup_blueprint", event(player_index=1, record=G.record))
+check("a library record is tidied too", [e.name for e in G.record_entities.values()] == [PLATE2])
+L.execute('record_entities = nil')
+raise_("on_player_setup_blueprint", event(player_index=1, record=G.record))
+check("a blueprint with nothing in it is left alone", True)
+L.execute('player = nil; game.get_player = function() error("no such player") end')
+raise_("on_player_setup_blueprint", event(player_index=1))
+check("a failure while tidying a blueprint does not stop the game", True)
 
 # Adding the mod to a save, or a mod change: plating without its hull piece gets one
 bare = ship.add(PLATE, 30, 30)

@@ -124,19 +124,27 @@ end
 -- A blueprint of plated hull would hold two entities per tile, and the second
 -- ghost could not be placed. The hidden pieces are taken out; building the
 -- plating puts them back.
-local function on_blueprint(event)
+-- The blueprint being set up arrives as an item stack, or as a library record when
+-- an existing blueprint is reassigned. The two are different kinds of object.
+local function blueprint_of(event)
+  local stack = event.stack
+  if stack and stack.valid_for_read and stack.is_blueprint then return stack end
+  local record = event.record
+  if record and record.valid and record.type == "blueprint" then return record end
   local player = game.get_player(event.player_index)
-  local blueprint = event.stack
-  if not (blueprint and blueprint.valid_for_read) then blueprint = event.record end
-  if not (blueprint and (blueprint.valid_for_read or blueprint.valid)) then
-    blueprint = player and player.blueprint_to_setup
-  end
-  if not (blueprint and blueprint.valid_for_read) then
-    blueprint = player and player.cursor_stack
-  end
-  if not (blueprint and (blueprint.valid_for_read or blueprint.valid)) then return end
-  local ok, entities = pcall(function() return blueprint.get_blueprint_entities() end)
-  if not (ok and entities) then return end
+  if not player then return nil end
+  stack = player.blueprint_to_setup
+  if stack and stack.valid_for_read and stack.is_blueprint then return stack end
+  stack = player.cursor_stack
+  if stack and stack.valid_for_read and stack.is_blueprint then return stack end
+  return nil
+end
+
+local function strip_hull_pieces(event)
+  local blueprint = blueprint_of(event)
+  if not blueprint then return end
+  local entities = blueprint.get_blueprint_entities()
+  if not entities then return end
 
   local plated = {}
   for _, entity in pairs(entities) do
@@ -155,6 +163,13 @@ local function on_blueprint(event)
     end
   end
   if changed then blueprint.set_blueprint_entities(kept) end
+end
+
+-- Tidying a blueprint must never stop the game. If it fails, the blueprint is
+-- left as it was and the reason goes to the log.
+local function on_blueprint(event)
+  local ok, problem = pcall(strip_hull_pieces, event)
+  if not ok then log("se-spaceship-armor: could not tidy blueprint: " .. tostring(problem)) end
 end
 
 -- After the mod is added or updated, and after Space Exploration changes, make

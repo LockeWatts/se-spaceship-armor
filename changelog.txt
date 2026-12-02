@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 02. 12. 2026
+  Bugfixes:
+    - Fixed the game failing to load with "attempt to index field 'tool'": science packs are items in Factorio 2.1.
+    - Fixed a possible crash when reassigning a blueprint in the blueprint library.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 01. 12. 2026
   Features:

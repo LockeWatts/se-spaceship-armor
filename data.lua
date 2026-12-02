@@ -52,9 +52,12 @@ for index, tier in ipairs(config.tiers) do
   for _, tech in ipairs(tier.prerequisites) do
     if data.raw.technology[tech] then table.insert(prerequisites, tech) end
   end
+  -- Science packs are plain items in Factorio 2.1; older versions kept them under "tool".
   local science = {}
   for _, pack in ipairs(tier.science) do
-    if data.raw.tool[pack] then table.insert(science, { pack, 1 }) end
+    if data.raw.item[pack] or (data.raw.tool and data.raw.tool[pack]) then
+      table.insert(science, { pack, 1 })
+    end
   end
   table.insert(prototypes, {
     type = "technology",
